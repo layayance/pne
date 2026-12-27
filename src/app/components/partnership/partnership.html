@@ -1,0 +1,19 @@
+<section>
+  <div class="container">
+    <p class="clubs">Paris Nord Élite × Paris Élite</p>
+    <div class="crests" aria-hidden="true">
+      <img src="/images/logo_pne.jpeg" alt="" width="120" height="120" />
+      <span>×</span>
+      <img src="/images/logo-paris-elite.png" alt="" width="120" height="120" />
+    </div>
+    <h2>Deux blasons, <em>un seul collectif.</em></h2>
+    <p>Les mêmes joueurs portent les couleurs de nos deux associations. Ensemble, nous préparons leurs tournois et organisons leurs déplacements.</p>
+    @if (detailed()) {
+      <h3>Notre premier tournoi aux Pays-Bas</h3>
+      <p>Pour que nos joueurs puissent partir aux Pays-Bas, Paris Nord Élite et Paris Élite ont cherché les financements et organisé le voyage ensemble. Ce premier projet commun a permis à l’équipe de découvrir de nouveaux terrains et de rencontrer d’autres clubs.</p>
+      <a routerLink="/futsal">Découvrir le futsal à PNE →</a>
+    } @else {
+      <a routerLink="/partenaires">Découvrir notre partenariat →</a>
+    }
+  </div>
+</section>

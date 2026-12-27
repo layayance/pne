@@ -63,6 +63,11 @@ export const routes: Routes = [
         'Contactez Paris Nord Élite pour rejoindre le club de futsal, devenir bénévole, proposer une action ou construire un partenariat à Paris Nord.',
     },
   },
+  {
+    path: 'convocations',
+    loadComponent: () => import('./components/convocations/convocations').then(m => m.Convocations),
+    data: { title: 'Convocations futsal | Paris Nord Élite', noIndex: true },
+  },
   { path: 'admin', component: Admin, data: { title: 'Administration | Paris Nord Élite', noIndex: true } },
   { path: '**', redirectTo: '' },
 ];

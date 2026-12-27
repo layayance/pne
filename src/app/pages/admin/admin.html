@@ -3,12 +3,14 @@
     <header class="admin-header">
       <div>
         <p>Administration PNE</p>
-        <h1>Gérer les actions</h1>
+        <h1>Administration</h1>
       </div>
       @if (authenticated()) {
         <button type="button" class="quiet-button" (click)="logout()">Se déconnecter</button>
       }
     </header>
+
+    <p class="callup-link"><a routerLink="/convocations">Créer une convocation futsal →</a></p>
 
     @if (!actionsService.configured) {
       <div class="setup-card">

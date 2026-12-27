@@ -94,3 +94,14 @@
     }
   }
 }
+
+.partner-link {
+  display: block;
+  padding: 7px 12px;
+  text-align: center;
+  background: #f2c56b;
+  color: var(--pne-blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+.partner-link:hover { text-decoration: underline; }

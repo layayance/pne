@@ -1,0 +1,40 @@
+section {
+  text-align: center;
+  background: radial-gradient(ellipse at top, #193965, var(--pne-blue) 75%);
+  padding: clamp(40px, 6vw, 84px) 0;
+  color: white;
+}
+.clubs {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.clubs, em, a, span { color: #f2c56b; }
+.crests {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 36px);
+  margin: 28px auto;
+  font-size: 32px;
+}
+img { width: min(29vw, 120px); height: auto; object-fit: contain; }
+img:first-child { border-radius: 50%; }
+/* Suivre le bord doré du blason PE en conservant le blanc intérieur. */
+img:last-child {
+  clip-path: polygon(
+    50% 4.5%, 53% 7%, 59% 10%, 70% 14.3%, 85.25% 19.7%,
+    85.25% 61.5%, 84.6% 66%, 83% 71%, 80% 76%, 76% 80.5%,
+    70% 85.3%, 63% 89.7%, 56% 93.2%, 50% 95.7%,
+    44% 93.2%, 37% 89.7%, 30% 85.3%, 24% 80.5%, 20% 76%,
+    17% 71%, 15.4% 66%, 14.75% 61.5%, 14.75% 19.7%,
+    30% 14.3%, 41% 10%, 47% 7%
+  );
+}
+h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.1; color: white; }
+em { font-style: normal; }
+h3 { margin-top: 32px; font-size: 24px; color: white; }
+p { max-width: 660px; margin: 16px auto 0; line-height: 1.7; color: #dae4f6; }
+a { display: inline-block; margin-top: 24px; font-weight: 800; text-underline-offset: 5px; }
+a:hover { text-decoration: underline; }

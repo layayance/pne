@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,7 +12,7 @@ import { MediaKind, MediaSection } from '../../data/media-item.model';
 
 @Component({
   selector: 'app-admin',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [RouterLink, ReactiveFormsModule, DatePipe],
   templateUrl: './admin.html',
   styleUrl: './admin.scss',
 })

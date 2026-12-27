@@ -1,0 +1,38 @@
+<section class="container">
+  <h1>Convocations futsal</h1>
+  <p>Les convocations sont enregistrées uniquement dans ce navigateur. Toute personne utilisant ce profil peut les consulter.</p>
+  @if (storageWarning()) { <p role="alert">{{ storageWarning() }}</p> }
+  <form ngNativeValidate (ngSubmit)="save()">
+    <label>Format
+      <select name="format" [(ngModel)]="draft.format"><option>Match</option><option>Tournoi</option></select>
+    </label>
+    <label>Catégorie
+      <select name="category" [(ngModel)]="draft.category"><option>U12</option><option>U13</option><option>Seniors</option></select>
+    </label>
+    <label>{{ draft.format === 'Match' ? 'Adversaire' : 'Nom du tournoi' }}
+      <input name="opponent" required maxlength="70" [(ngModel)]="draft.opponent">
+    </label>
+    <label>Date et heure <input type="datetime-local" name="date" required [(ngModel)]="draft.date"></label>
+    <label>Lieu <input name="location" maxlength="100" placeholder="Lieu à confirmer" [(ngModel)]="draft.location"></label>
+    <label>Consignes <input name="note" maxlength="120" [(ngModel)]="draft.note"></label>
+    @if (draft.format === 'Tournoi') {
+      <label class="wide"><input type="checkbox" name="picnic" [(ngModel)]="draft.picnic"> Prévoir un pique-nique</label>
+    }
+    <label class="wide">Joueurs convoqués (un par ligne, 20 maximum)
+      <textarea name="players" rows="6" required [(ngModel)]="draft.players"></textarea>
+    </label>
+    <div class="wide">
+      <button [disabled]="busy()">{{ editing ? 'Mettre à jour' : 'Enregistrer la convocation' }}</button>
+      @if (editing) { <button type="button" (click)="edit(null)">Annuler</button> }
+    </div>
+  </form>
+  <p role="status">{{ message() }}</p>
+  @for (entry of entries(); track entry) {
+    <article>
+      <strong>{{ entry.category }} · {{ entry.opponent }} · {{ entry.date.replace('T', ' ') }}</strong>
+      <button (click)="edit(entry)">Modifier</button>
+      <button [disabled]="busy()" (click)="exportPng(entry)">PNG</button>
+      <button (click)="remove(entry)">Supprimer</button>
+    </article>
+  }
+</section>
